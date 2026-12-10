@@ -42,18 +42,21 @@
 var removeNthFromEnd = function(head, n) {
     let sentinal = new ListNode();
     sentinal.next = head;
-    let length = 0;
+    let first = 0;
+    let second = sentinal;
 
     while(head != null){
-        head = head.next;
-        length ++;
+        if (first >= n) {
+            head = head.next;
+            first++;
+            second = second.next;
+        }
+        else {
+            head = head.next;
+            first++;
+        }
     }
-    let prevPos = length - n;
-    let prev = sentinal;
-    
-    for(let i = 0; i < prevPos; i++){
-        prev = prev.next;
-    }
-    prev.next = prev.next.next
+    second.next = second.next.next;
+
     return sentinal.next;
 };
